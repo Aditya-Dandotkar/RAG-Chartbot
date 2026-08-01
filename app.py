@@ -44,12 +44,12 @@ print("\n RAG chatbot created ")
 print("type 'exit' to quit")
 
 while True:
-    query =input("\n You: ")
+    query = input("\n You: ")
     if query.lower() == "exit":
         break
-    docs= retriever.invoke(query)
+    docs = retriever.invoke(query)
     context = "\n \n".join([doc.page_content for doc in docs])
-    prompt= f"""
+    prompt = f"""
     use the following context to answer the question
     if you don't know the answer, say "I don't know"
     context:
@@ -61,5 +61,11 @@ while True:
     """
     response = llm.invoke([prompt])
     print(response.content)
-    print("-"*60)
+    
+    # Extract unique page numbers (PyPDFLoader indexes start at 0, so we add 1)
+    pages = sorted(list(set([doc.metadata.get("page", 0) + 1 for doc in docs])))
+    print(f"\nSources (PDF Page numbers): {', '.join(map(str, pages))}")
+    print("-" * 60)
+
+
 
