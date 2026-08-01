@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables (secret keys)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local database/Chroma storage
+chroma_db/
+chroma/
